@@ -3,7 +3,7 @@ module github.com/hashicorp/terraform-provider-ad
 go 1.27.0
 
 require (
-	github.com/go-viper/mapstructure/v2 v2.5.0
+	github.com/go-viper/mapstructure/v2 v2.6.0
 	github.com/hashicorp/go-cty v1.5.0
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.40.1
 	github.com/jcmturner/gokrb5/v8 v8.4.4
