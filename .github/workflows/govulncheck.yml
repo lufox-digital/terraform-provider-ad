@@ -1,0 +1,34 @@
+name: Vulnerabilities
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+  # A new vulnerability is found without a change here. The organisation's daily
+  # scan (scheduled-failing.yml) reports a scheduled run that fails twice.
+  schedule:
+    - cron: '0 0 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  go-check:
+    uses: lufox-digital/.github/.github/workflows/go-check.yml@main
+    with:
+      # release.yml builds with this version.
+      go-version-file: .go-version
+      # Only the vulnerability check: unit_tests.yaml builds and tests.
+      enable-build-test: false
+      enable-golangci-lint: false
+      enable-gosec: false
+      enable-smoke-fast-feedback: false
+      enable-fuzz: false
+      enable-license-check: false
+    permissions:
+      contents: read
+      # The switched-off gosec job asks for it, and GitHub checks that first.
+      security-events: write
